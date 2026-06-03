@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a0dad 0%, #9d4edd 25%, #f0f0f0 50%, #e0aaff 75%, #ffffff 100%);
+            background-attachment: fixed;
+            color: #2d1b4e;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            filter: contrast(1.1);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.03) 0px, transparent 1px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.03) 0px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            margin-top: 15%;
+        }
+
+        h1 {
+            font-size: 4rem;
+            animation: bounce 1.5s infinite;
+            color: #4a0080;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: #3a0066;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: 2px solid #6a0dad;
+            border-radius: 5px;
+            background: #e0aaff;
+            color: #4a0080;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #b385d6;
+            color: white;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-100vh) rotate(0deg);
+            }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎉 Happy Birthday, My Friend! 🎂</h1>
+        <p>Wishing you happiness, success, good health, and unforgettable memories.</p>
+        <p>May all your dreams come true this year! 💖</p>
+
+        <button onclick="goToSurprise()">Click for a Surprise</button>
+    </div>
+
+    <script>
+        function goToSurprise() {
+            window.location.href = 'surprise.html';
+        }
+
+        // Confetti effect
+        for(let i = 0; i < 100; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            confetti.style.opacity = Math.random();
+
+            const colors = ["#6a0dad", "#9d4edd", "#e0aaff", "#ffffff", "#c77dff"];
+            confetti.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(confetti);
+        }
+    </script>
+
+</body>
+</html>
